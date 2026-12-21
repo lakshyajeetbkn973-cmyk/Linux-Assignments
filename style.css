@@ -1,0 +1,235 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #000;
+    color: #fff;
+}
+
+/* Header */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 35px;
+    border-bottom: 1px solid #333;
+}
+
+.topbar h1 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.topbar p,
+.topbar span {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* Main Layout */
+
+.layout {
+    display: flex;
+    min-height: 85vh;
+    padding: 25px;
+    gap: 25px;
+}
+
+/* Hide Radio Buttons */
+
+.layout input[type="radio"] {
+    display: none;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: #080808;
+    border: 1px solid #333;
+    border-radius: 7px;
+    padding: 20px 12px;
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    padding: 0 10px;
+}
+
+.side-note {
+    color: #888;
+    font-size: 12px;
+    padding: 5px 10px 18px;
+}
+
+.sidebar label {
+    display: block;
+    padding: 12px 10px;
+    margin-bottom: 5px;
+    color: #ccc;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.sidebar label:hover {
+    background: #222;
+    color: #fff;
+}
+
+/* Selected Assignment */
+
+#a1:checked ~ .sidebar label[for="a1"],
+#a2:checked ~ .sidebar label[for="a2"],
+#a3:checked ~ .sidebar label[for="a3"],
+#a4:checked ~ .sidebar label[for="a4"],
+#a5:checked ~ .sidebar label[for="a5"],
+#a6:checked ~ .sidebar label[for="a6"],
+#a7:checked ~ .sidebar label[for="a7"],
+#a8:checked ~ .sidebar label[for="a8"],
+#a9:checked ~ .sidebar label[for="a9"],
+#a10:checked ~ .sidebar label[for="a10"],
+#a11:checked ~ .sidebar label[for="a11"],
+#a12:checked ~ .sidebar label[for="a12"],
+#a13:checked ~ .sidebar label[for="a13"],
+#a14:checked ~ .sidebar label[for="a14"] {
+    background: #fff;
+    color: #000;
+}
+
+/* Content Area */
+
+.content {
+    flex: 1;
+    min-width: 0;
+    background: #080808;
+    border: 1px solid #333;
+    border-radius: 7px;
+    padding: 30px;
+}
+
+/* Assignment Sections */
+
+.assignment {
+    display: none;
+}
+
+.number {
+    display: inline-block;
+    font-size: 12px;
+    color: #999;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.assignment h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.question {
+    color: #bbb;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.assignment p:not(.question) {
+    color: #ddd;
+    font-size: 14px;
+    margin-top: 22px;
+    line-height: 1.6;
+}
+
+/* Code Blocks */
+
+pre {
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 5px;
+    padding: 18px;
+    margin-top: 10px;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+code {
+    color: #fff;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Display Selected Assignment */
+
+#a1:checked ~ .content .assignment1,
+#a2:checked ~ .content .assignment2,
+#a3:checked ~ .content .assignment3,
+#a4:checked ~ .content .assignment4,
+#a5:checked ~ .content .assignment5,
+#a6:checked ~ .content .assignment6,
+#a7:checked ~ .content .assignment7,
+#a8:checked ~ .content .assignment8,
+#a9:checked ~ .content .assignment9,
+#a10:checked ~ .content .assignment10,
+#a11:checked ~ .content .assignment11,
+#a12:checked ~ .content .assignment12,
+#a13:checked ~ .content .assignment13,
+#a14:checked ~ .content .assignment14 {
+    display: block;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #333;
+    color: #888;
+    font-size: 13px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 700px) {
+
+    .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 20px;
+    }
+
+    .layout {
+        flex-direction: column;
+        padding: 12px;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar label {
+        display: inline-block;
+        padding: 10px;
+    }
+
+    .content {
+        padding: 18px;
+    }
+
+    .assignment h2 {
+        font-size: 20px;
+    }
+
+    code {
+        font-size: 12px;
+    }
+}
